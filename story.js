@@ -1,4 +1,4 @@
-import { STORY } from './content.js?v=6';
+import { STORY } from './content.js?v=7';
 
 const main = document.getElementById('story');
 document.title = STORY.title;
@@ -1370,6 +1370,88 @@ letter.append(book, keepBox,
 main.append(letter);
 
 // ---------------------------------------------------------------- the gift envelope
+// The envelope is drawn in a 155 x 100 box (its own shape), so every part lines up.
+const EW = 155, EH = 100, TIP = 61;
+// a line of small scallops from a to b, bulging to the side away from `into`
+function scallops(ax, ay, bx, by, n, depth, sign) {
+  const dx = (bx - ax) / n, dy = (by - ay) / n, len = Math.hypot(dx, dy);
+  const nx = (-dy / len) * depth * sign, ny = (dx / len) * depth * sign;
+  let d = '';
+  for (let i = 0; i < n; i++) {
+    const x0 = ax + dx * i, y0 = ay + dy * i;
+    d += ` Q ${(x0 + dx / 2 + nx).toFixed(2)} ${(y0 + dy / 2 + ny).toFixed(2)} ${(x0 + dx).toFixed(2)} ${(y0 + dy).toFixed(2)}`;
+  }
+  return d;
+}
+const FLAP = `M 0 0 L ${EW} 0${scallops(EW, 0, EW / 2, TIP, 13, 2.4, -1)}${scallops(EW / 2, TIP, 0, 0, 13, 2.4, -1)} Z`;
+// the raised border inside the flap: a line of pearls a little in from the edge
+const PEARLS = `M 9 5 L ${EW / 2} ${TIP - 9} L ${EW - 9} 5`;
+function eyelets(ax, ay, bx, by, n, inset) {
+  const dx = (bx - ax) / n, dy = (by - ay) / n, len = Math.hypot(dx, dy);
+  const nx = (dy / len) * inset, ny = (-dx / len) * inset;
+  let c = '';
+  for (let i = 0; i < n; i++) c += `<circle cx="${(ax + dx * (i + .5) + nx).toFixed(2)}" cy="${(ay + dy * (i + .5) + ny).toFixed(2)}" r=".7"/>`;
+  return c;
+}
+// a scrolled flourish, drawn once and mirrored either side of the flap's point
+const SCROLL = 'M0 0 C 6 -2 11 -7 10 -12 C 9 -16 4 -16 3 -12 C 2 -9 6 -8 7 -10 M10 -12 C 14 -15 19 -15 22 -12 C 25 -9 23 -5 20 -6 C 18 -7 19 -9 21 -9 M0 0 C 7 1 13 4 15 9 C 16 12 13 14 11 12';
+const svgEl = (html, cls) => { const d = el('div', cls); d.innerHTML = html; return d; };
+const HEARTS = `<pattern id="hearts" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-12)">
+  <path d="M4.5 6.6 C2 4.8 1.6 3.4 2.4 2.6 C3.2 1.8 4.2 2.2 4.5 3 C4.8 2.2 5.8 1.8 6.6 2.6 C7.4 3.4 7 4.8 4.5 6.6 Z" fill="rgba(231,200,236,.22)"/></pattern>`;
+function envelopeArt() {
+  const v = `viewBox="0 0 ${EW} ${EH}" preserveAspectRatio="none"`;
+  // inside: a plum lining scattered with small hearts
+  const back = svgEl(`<svg ${v}><defs>${HEARTS}</defs><rect width="${EW}" height="${EH}" fill="#4b1f52"/><rect width="${EW}" height="${EH}" fill="url(#hearts)"/></svg>`, 'env-back');
+  // the pocket: three folded panels, each catching the light a little differently
+  const pocket = svgEl(`<svg ${v}>
+    <path d="M0 0 L${EW / 2} 56 L0 ${EH} Z" fill="#efe6d6"/>
+    <path d="M${EW} 0 L${EW / 2} 56 L${EW} ${EH} Z" fill="#ece2d0"/>
+    <path d="M0 ${EH} L${EW / 2} 50 L${EW} ${EH} Z" fill="#f4ede1"/>
+    <path d="M0 ${EH} L${EW / 2} 50 L${EW} ${EH}" fill="none" stroke="rgba(255,255,255,.75)" stroke-width=".5" vector-effect="non-scaling-stroke"/>
+    <path d="M0.6 ${EH} L${EW / 2} 50.8 L${EW - .6} ${EH}" fill="none" stroke="rgba(140,110,80,.22)" stroke-width=".5" vector-effect="non-scaling-stroke"/>
+  </svg>`, 'pocket');
+  // the flap: scalloped edge, blind-embossed pearls; its inside shows the lining
+  const flap = el('div', 'flap');
+  flap.append(
+    svgEl(`<svg ${v}><path d="${FLAP}" fill="#e7dcc7"/>
+      <path d="${FLAP}" fill="none" stroke="rgba(120,90,60,.35)" stroke-width=".9" vector-effect="non-scaling-stroke" transform="translate(0 .5)"/>
+      <path d="${FLAP}" fill="none" stroke="rgba(255,255,255,.8)" stroke-width=".6" vector-effect="non-scaling-stroke"/>
+      <g fill="rgba(120,90,60,.3)">${eyelets(EW, 0, EW / 2, TIP, 13, 3.2)}${eyelets(EW / 2, TIP, 0, 0, 13, 3.2)}</g>
+      ${[1, -1].map((m) => `<g transform="translate(${EW / 2 + m * 13} ${TIP - 22}) scale(${m * .95} .95) rotate(-28)">
+        <path d="${SCROLL}" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="1.3" stroke-linecap="round" transform="translate(-.4 -.5)"/>
+        <path d="${SCROLL}" fill="none" stroke="rgba(120,90,60,.3)" stroke-width="1.3" stroke-linecap="round" transform="translate(.5 .6)"/>
+        <path d="${SCROLL}" fill="none" stroke="#e7dcc7" stroke-width="1" stroke-linecap="round"/></g>`).join('')}
+      <path d="${PEARLS}" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0 3.2" transform="translate(-.25 -.3)"/>
+      <path d="${PEARLS}" fill="none" stroke="rgba(130,100,70,.28)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0 3.2" transform="translate(.3 .35)"/>
+      <path d="${PEARLS}" fill="none" stroke="#ebe1cf" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="0 3.2"/>
+      <path d="M 15 5 L ${EW / 2} ${TIP - 15} L ${EW - 15} 5" fill="none" stroke="rgba(255,255,255,.7)" stroke-width=".5" vector-effect="non-scaling-stroke"/>
+      <path d="M 15.4 5.4 L ${EW / 2} ${TIP - 14.4} L ${EW - 15.4} 5.4" fill="none" stroke="rgba(130,100,70,.2)" stroke-width=".5" vector-effect="non-scaling-stroke"/>
+    </svg>`, 'flap-out'),
+    svgEl(`<svg ${v}><defs>${HEARTS.replace('id="hearts"', 'id="hearts2"')}</defs><path d="${FLAP}" fill="#5a2862"/><path d="${FLAP}" fill="url(#hearts2)"/></svg>`, 'flap-in'));
+  return { back, pocket, flap };
+}
+// a heart of pressed wax: an uneven spill of wax with a heart pressed into it
+function waxHeart(text, seed) {
+  const r = seeded(seed), pts = [];
+  // trace a heart and push its edge out unevenly, as poured wax spreads
+  for (let i = 0; i < 64; i++) {
+    const t = (i / 64) * Math.PI * 2;
+    const hx = 16 * Math.sin(t) ** 3, hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+    const k = 2.75 + r() * 0.16;
+    pts.push([50 + hx * k, 47 + hy * k]);
+  }
+  const blob = 'M' + pts.map((p, i) => { const q = pts[(i + 1) % pts.length]; return `${p[0].toFixed(1)} ${p[1].toFixed(1)} Q ${p[0].toFixed(1)} ${p[1].toFixed(1)} ${((p[0] + q[0]) / 2).toFixed(1)} ${((p[1] + q[1]) / 2).toFixed(1)}`; }).join(' T ') + ' Z';
+  const heart = 'M50 74 C 29 60 23 49 28 40 C 33 31 45 32 50 42 C 55 32 67 31 72 40 C 77 49 71 60 50 74 Z';
+  return svgEl(`<svg viewBox="0 0 100 100"><defs>
+      <radialGradient id="wax" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#c25a7a"/><stop offset=".45" stop-color="#93304f"/><stop offset="1" stop-color="#5a1430"/></radialGradient>
+      <radialGradient id="waxIn" cx="60%" cy="66%" r="70%"><stop offset="0" stop-color="#a23e5e"/><stop offset="1" stop-color="#6e1d3a"/></radialGradient></defs>
+    <path d="${blob}" fill="url(#wax)"/>
+    <path d="${heart}" fill="url(#waxIn)" stroke="#4d0f28" stroke-opacity=".55" stroke-width="1.6"/>
+    <path d="${heart}" fill="none" stroke="#e7a3b8" stroke-opacity=".45" stroke-width="1" transform="translate(-.8 -1)"/>
+    <text x="50" y="58" text-anchor="middle" font-family="Cormorant Garamond, serif" font-weight="600" font-size="16" letter-spacing="1.5" fill="#f3c9d6" fill-opacity=".85">${text}</text>
+    <ellipse cx="36" cy="27" rx="9" ry="4" fill="#fff" fill-opacity=".16" transform="rotate(-28 36 27)"/>
+  </svg>`, 'seal wax');
+}
 if (STORY.gift) {
   const G = STORY.gift;
   const sec = el('section', 'gift grain');
@@ -1378,7 +1460,7 @@ if (STORY.gift) {
   head.append(mixed(G.label || 'One more thing'));
   const env = el('button', 'envelope rv');
   env.setAttribute('aria-label', 'Open the envelope');
-  const back = el('div', 'env-back');
+  const { back, pocket, flap } = envelopeArt();
   const card = el('div', 'card-wrap');
   const flip = el('div', 'flip');
   const front = el('div', 'face front');
@@ -1396,16 +1478,18 @@ if (STORY.gift) {
   const nm = el('div'); nm.append(el('span', 'c-lab caps', 'Name'), el('span', 'c-val', dots(8)));
   const ex = el('div'); ex.append(el('span', 'c-lab caps', 'Expires'), el('span', 'c-val', '••/••'));
   row.append(nm, ex);
-  front.append(top, chip, numEl, row);
+  const corners = () => ['tl', 'tr', 'bl'].map((k) => svgEl('<svg viewBox="0 0 40 40"><path d="M3 22 C3 10 10 3 22 3 M3 30 C3 14 14 3 30 3 M9 9 C13 13 15 17 13 21 C11 24 7 22 8 19 C9 16 13 17 13 20" fill="none" stroke="url(#gold)" stroke-width="1.2" stroke-linecap="round"/><circle cx="22" cy="3" r="1.4" fill="url(#gold)"/><circle cx="3" cy="22" r="1.4" fill="url(#gold)"/></svg>', `c-corner ${k}`));
+  const guilloche = () => { let d = ''; for (let k = 0; k < 9; k++) { let p = `M -5 ${30 + k * 4}`; for (let x = -5; x <= 165; x += 2) p += ` L ${x} ${(30 + k * 4 + Math.sin(x / 9 + k * .7) * 7 + Math.sin(x / 23) * 5).toFixed(2)}`; d += `<path d="${p}"/>`; } return svgEl(`<svg viewBox="0 0 160 100" preserveAspectRatio="none"><g fill="none" stroke="rgba(232,203,132,.12)" stroke-width=".35">${d}</g></svg>`, 'c-guill'); };
+  front.append(svgEl('<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9c7a34"/><stop offset=".35" stop-color="#f3dc9a"/><stop offset=".6" stop-color="#b8913f"/><stop offset=".85" stop-color="#f7e7b4"/><stop offset="1" stop-color="#9c7a34"/></linearGradient></defs></svg>'),
+    guilloche(), el('i', 'c-foil'), ...corners(), top, chip, numEl, row, flower('rose-crimson', { right: '-4%', bottom: '-16%', width: '30%', '--r0': '-4deg', '--r1': '-1deg', zIndex: 0 }));
+  chip.innerHTML = '<svg viewBox="0 0 52 40"><rect x=".5" y=".5" width="51" height="39" rx="7" fill="url(#gold)"/><path d="M0 14 H17 M0 26 H17 M35 14 H52 M35 26 H52 M17 0 V40 M35 0 V40 M17 20 H35" stroke="#7a5a22" stroke-opacity=".55" stroke-width="1.1" fill="none"/></svg>';
   const strip = el('div', 'magstrip');
   const cvvRow = el('div', 'cvv');
   cvvRow.append(el('span', 'c-lab caps', 'CVV'), el('span', 'c-cvv', '•••'));
-  backFace.append(strip, cvvRow, el('p', 'c-hint', 'Tap again to turn it back'));
+  backFace.append(el('i', 'c-foil'), strip, cvvRow, svgEl('<svg viewBox="0 0 100 100"><path d="M50 82 C 22 62 14 46 21 34 C 28 22 44 23 50 36 C 56 23 72 22 79 34 C 86 46 78 62 50 82 Z" fill="none" stroke="url(#gold)" stroke-width="1.6"/></svg>', 'c-heart'), el('p', 'c-hint', 'Tap again to turn it back'));
   flip.append(front, backFace);
   card.append(flip);
-  const flap = el('div', 'flap');
-  const pocket = el('div', 'pocket');
-  const waxSeal = seal('II', 12);
+  const waxSeal = waxHeart('II', 12);
   env.append(back, card, pocket, flap, waxSeal);
   const after = el('div', 'gift-words');
   after.append(el('p', 'gift-note', G.note || ''));

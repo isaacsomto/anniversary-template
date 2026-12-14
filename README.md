@@ -138,8 +138,8 @@ second visit. Anyone with the link can still open it, so only send it to them.
 
 ## When you change something
 
-At the bottom of `index.html` the page loads `story.js?v=6`, and the first
-line of `story.js` loads `content.js?v=6`. After a change, raise both numbers
+At the bottom of `index.html` the page loads `story.js?v=7`, and the first
+line of `story.js` loads `content.js?v=7`. After a change, raise both numbers
 by one so phones and iPads fetch the new files together instead of mixing an
 old page with a new one.
 
