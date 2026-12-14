@@ -1,4 +1,4 @@
-import { STORY } from './content.js?v=9';
+import { STORY } from './content.js?v=10';
 
 const main = document.getElementById('story');
 document.title = STORY.title;
@@ -1303,8 +1303,10 @@ plate.append(el('span', 'script', 'For you'), el('span', 'caps', STORY.title));
 // tooled gold on plum leather: a fleuron in each corner, a cartouche round the title,
 // a rose sprig above it and a small heart below, raised bands down the spine
 {
-  const tool = (html, cls, vb = '0 0 60 60') => { const d = el('div', cls); d.innerHTML = `<svg viewBox="${vb}">${html}</svg>`; return d; };
+  const tool = (html, cls, vb = '0 0 60 60') => { const d = el('div', cls); d.innerHTML = `<svg viewBox="${vb}">${press(html)}</svg>`; return d; };
   const G = 'url(#goldB)';
+  // the gold is pressed into the leather: each line gets a dark twin, nudged down and right
+  const press = (svg) => svg.replace(/<g fill="none" stroke="url\(#goldB\)"([^>]*)>([\s\S]*?)<\/g>/g, (m, at, inner) => `<g fill="none" stroke="#1c0620" stroke-opacity=".7"${at} transform="translate(.7 .9)">${inner}</g>${m}`);
   const defs = `<defs><linearGradient id="goldB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9c7a34"/><stop offset=".35" stop-color="#f3dc9a"/><stop offset=".6" stop-color="#b8913f"/><stop offset=".85" stop-color="#f7e7b4"/><stop offset="1" stop-color="#9c7a34"/></linearGradient></defs>`;
   const fleuron = `<g fill="none" stroke="${G}" stroke-width="1.3" stroke-linecap="round">
     <path d="M4 4 C 18 6 26 14 28 28 M4 4 C 6 18 14 26 28 28"/>
@@ -1330,7 +1332,7 @@ plate.append(el('span', 'script', 'For you'), el('span', 'caps', STORY.title));
     <path d="M2 15 H 9 M21 15 H 28" stroke="${G}" stroke-width="1" stroke-linecap="round"/>`, 'tooled heart', '0 0 30 30');
   const spine = el('i', 'spine-bands');
   front.prepend(spine, ...corners, cart);
-  front.append(el('i', 'ribbon'));
+  front.append(el('i', 'wear'), el('i', 'ribbon'));
   plate.prepend(sprig);
   plate.append(heart);
 }
@@ -1461,10 +1463,10 @@ function envelopeArt() {
       <path d="M 15 5 L ${EW / 2} ${TIP - 15} L ${EW - 15} 5" fill="none" stroke="rgba(255,255,255,.7)" stroke-width=".5" vector-effect="non-scaling-stroke"/>
       <path d="M 15.4 5.4 L ${EW / 2} ${TIP - 14.4} L ${EW - 15.4} 5.4" fill="none" stroke="rgba(130,100,70,.2)" stroke-width=".5" vector-effect="non-scaling-stroke"/>
     </svg>`, 'flap-out'),
-    // the flap's underside, seen once it opens: the same cream paper and lace edge, a shade deeper
-    svgEl(`<svg ${v}><path d="${FLAP}" fill="#e3d7c1"/>
-      <path d="${FLAP}" fill="none" stroke="rgba(120,90,60,.3)" stroke-width=".9" vector-effect="non-scaling-stroke"/>
-      <g fill="rgba(120,90,60,.28)">${eyelets(EW, 0, EW / 2, TIP, 13, 3.2)}${eyelets(EW / 2, TIP, 0, 0, 13, 3.2)}</g></svg>`, 'flap-in'));
+    // the flap's underside, seen once it opens: the plum lining with hearts, inside a cream lace edge
+    svgEl(`<svg ${v}><defs>${HEARTS.replace('id="hearts"', 'id="hearts2"')}</defs><path d="${FLAP}" fill="#e3d7c1"/>
+      <path d="M 4 0 L ${EW - 4} 0 L ${EW / 2} ${TIP - 5} Z" fill="#5a2862"/><path d="M 4 0 L ${EW - 4} 0 L ${EW / 2} ${TIP - 5} Z" fill="url(#hearts2)"/>
+      <path d="${FLAP}" fill="none" stroke="rgba(120,90,60,.3)" stroke-width=".9" vector-effect="non-scaling-stroke"/></svg>`, 'flap-in'));
   return { back, pocket, flap };
 }
 // a heart of pressed wax: an uneven spill of wax with a heart pressed into it

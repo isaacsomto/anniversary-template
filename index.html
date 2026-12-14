@@ -462,15 +462,20 @@
   .cover { position: absolute; top: 0; bottom: 0; right: 0; width: 50%; transform-style: preserve-3d; transform-origin: 0 50%; transition: transform 1.6s cubic-bezier(.5, 0, .2, 1); cursor: pointer; z-index: 20; }
   .book.open .cover { transform: rotateY(-180deg); }
   .cover-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-  .cover-face.front { background: radial-gradient(ellipse at 40% 30%, #5a2a62, #2f1035 75%); display: grid; place-items: center; border-radius: 0 6px 6px 0; }
-  .cover-face.front::before { content: ''; position: absolute; inset: 0; background-image: var(--noise); opacity: .3; mix-blend-mode: overlay; border-radius: inherit; }
+  .cover-face.front { display: grid; place-items: center; border-radius: 0 6px 6px 0; }
+  /* pebbled leather: dark dips and lit tops of the grain, a slow mottle in the dye */
+  .cover-face.front { background-color: #4a1d55; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeDiffuseLighting lighting-color='%23fff' surfaceScale='2' diffuseConstant='1.15'%3E%3CfeDistantLight azimuth='225' elevation='58'/%3E%3C/feDiffuseLighting%3E%3CfeColorMatrix values='0 0 0 0 .06  0 0 0 0 0  0 0 0 0 .08  -.75 0 0 0 .74'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='h' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeDiffuseLighting lighting-color='%23fff' surfaceScale='2' diffuseConstant='1.15'%3E%3CfeDistantLight azimuth='225' elevation='58'/%3E%3C/feDiffuseLighting%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 .9  0 0 0 0 1  1.4 0 0 0 -1.22'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23h)'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .1  0 0 0 0 0  0 0 0 0 .12  0 0 0 -1.6 1.15'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E"), radial-gradient(ellipse at 38% 28%, #6a3373, #3a1442 62%, #260b2c 100%); background-size: 240px, 240px, 600px, cover; }
+  /* worn, lighter edges where hands hold the book */
+  .cover-face.front .wear { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 1;
+    background: linear-gradient(90deg, transparent 92%, rgba(210,160,220,.16)), linear-gradient(180deg, rgba(210,160,220,.14), transparent 7%, transparent 93%, rgba(210,160,220,.14)); }
   .cover-face.front::after { content: ''; position: absolute; inset: 5%; border: 1.5px solid rgba(225,190,110,.75); outline: 1px solid rgba(225,190,110,.45); outline-offset: 6px; }
   .plate { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 8px; color: #e7c97c; }
   .plate .script { font-size: clamp(46px, 5vw, 76px); line-height: 1.1; padding: 0 .1em; }
   .plate .caps { font-size: 12px; color: #d9bd78; }
   /* gold foil lettering */
   .plate .script, .plate .caps { background: linear-gradient(100deg, #b8913f 0%, #f7e7b4 30%, #c9a24e 55%, #f3dc9a 80%, #a8822f 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .tooled { position: absolute; pointer-events: none; }
+  .tooled { position: absolute; pointer-events: none; z-index: 2; }
+  .cover-face.front::after { z-index: 2; }
   .tooled svg { display: block; width: 100%; height: 100%; overflow: visible; }
   .tooled.corner { width: 15%; aspect-ratio: 1; }
   .tooled.corner.tl { left: 7.5%; top: 6.5%; }
@@ -503,7 +508,7 @@
   .gift > :not(.fl):not(.petals) { position: relative; z-index: 3; }
   .gift .sec-title { background: var(--cream); padding: 30px 48px 26px; }
   .envelope { --w: min(520px, 86vw); width: var(--w); aspect-ratio: 1.55; margin-top: 70px; cursor: pointer; perspective: 1400px; transition: margin-top 1s var(--ease); }
-  .gift.opened .envelope { margin-top: calc(var(--w) * .62 + 50px); }
+  .gift.opened .envelope { margin-top: calc(var(--w) * .8 + 50px); }
   /* drawn in svg (story.js envelopeArt): plum lining with hearts, a folded cream pocket, a scalloped flap with embossed pearls */
   .env-back, .pocket, .flap, .flap-out, .flap-in { position: absolute; inset: 0; }
   .envelope svg { display: block; width: 100%; height: 100%; }
@@ -514,13 +519,16 @@
   .flap { z-index: 4; transform-origin: 50% 0; transform-style: preserve-3d; transition: transform .8s var(--ease), z-index 0s .4s; pointer-events: none; }
   .flap-out, .flap-in { backface-visibility: hidden; }
   .flap-in { transform: rotateX(180deg); }
+  /* the flap turns over on its hinge, so its inside is drawn mirrored: it stands up from the envelope's top edge */
+  .flap-in svg { transform: scaleY(-1); }
   .flap-out::after { content: ''; position: absolute; inset: 0; background-image: var(--noise); opacity: .2; mix-blend-mode: multiply; clip-path: polygon(0 0, 100% 0, 50% 61%); }
   .envelope .seal { position: absolute; left: 50%; top: 60%; width: 104px; height: 104px; translate: -50% -50%; z-index: 5; transition: opacity .4s, transform .5s var(--ease); }
   .seal.wax { background: none; clip-path: none; }
   .envelope.open .seal { opacity: 0; transform: scale(.6); pointer-events: none; }
   .envelope.open .flap { transform: rotateX(180deg); z-index: 1; }
   .card-wrap { position: absolute; left: 6%; right: 6%; top: 8%; aspect-ratio: 1.586; z-index: 2; transition: transform 1.1s var(--ease) .35s; }
-  .envelope.open .card-wrap { transform: translateY(-112%); }
+  /* the card rises clear of the pocket, leaving the open flap's lining showing under it */
+  .envelope.open .card-wrap { transform: translateY(-142%); }
   .flip { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .8s var(--ease); }
   .flip.over { transform: rotateY(180deg); }
   .face { position: absolute; inset: 0; border-radius: 16px; backface-visibility: hidden; overflow: hidden; color: var(--cream); padding: 6% 7%; display: flex; flex-direction: column; text-align: left;
@@ -766,6 +774,6 @@
     </defs>
   </svg>
   <main id="story"></main>
-  <script type="module" src="story.js?v=9"></script>
+  <script type="module" src="story.js?v=10"></script>
 </body>
 </html>
