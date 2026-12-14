@@ -137,8 +137,8 @@ second visit. Anyone with the link can still open it, so only send it to them.
 
 ## When you change something
 
-At the bottom of `index.html` the page loads `story.js?v=4`, and the first
-line of `story.js` loads `content.js?v=4`. After a change, raise both numbers
+At the bottom of `index.html` the page loads `story.js?v=5`, and the first
+line of `story.js` loads `content.js?v=5`. After a change, raise both numbers
 by one so phones and iPads fetch the new files together instead of mixing an
 old page with a new one.
 
@@ -153,7 +153,7 @@ old page with a new one.
 ## Credits and licence
 
 The code is MIT licensed (see `LICENSE`). The sample photos and videos are by
-RDNE Stock project on Pexels, under the Pexels licence; they're only there to
+Gustavo Fring on Pexels, under the Pexels licence; they're only there to
 show the page, so swap them for your own. The artwork in `art/` keeps its own
 terms: the flowers and paintings are public domain from Wikimedia Commons, and
 the gold frame is a photograph by Sailko under CC BY 3.0, which asks that you

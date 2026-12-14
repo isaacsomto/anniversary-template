@@ -67,17 +67,17 @@ export const STORY = {
 
   // In date order. Write your own caption for each one.
   moments: [
-    { chapter: 'The first year', chapterNote: 'where it all started', rows: [2, 3, 1, 2], src: 'photos/photo-01.jpg', date: '1 Jan 2024', caption: 'Our first walk together.' },
-    { src: 'photos/photo-02.jpg', date: '14 Jan 2024', caption: 'Our first proper date. You brought the books.' },
+    { chapter: 'The first year', chapterNote: 'where it all started', rows: [2, 3, 1, 2], src: 'photos/photo-01.jpg', date: '1 Jan 2024', caption: 'Where it all started.' },
+    { src: 'photos/photo-02.jpg', date: '14 Jan 2024', caption: 'You and your shopping bags.' },
     { src: 'photos/clip-2.mp4', date: '2 Feb 2024', caption: 'A video loops quietly in its frame. Tap it for sound.' },
-    { src: 'photos/photo-04.jpg', date: '20 Feb 2024', caption: 'You, lost in a good book.' },
+    { src: 'photos/photo-04.jpg', date: '20 Feb 2024', caption: 'You, busy as always.' },
     { src: 'photos/photo-05.jpg', date: '3 Mar 2024', caption: 'My favourite person.' },
     { src: 'photos/photo-06.jpg', date: '1 Apr 2024', caption: 'The day it became official.' },
     { media: ['photos/photo-07.jpg', 'photos/photo-08.jpg', 'photos/photo-03.jpg'], date: 'Jun 2024', caption: 'A frame can hold a few photos in turn.' },
     { src: 'photos/photo-09.jpg', date: '30 Dec 2024', caption: 'The end of our first year.' },
 
     { chapter: 'The second year', chapterNote: 'still choosing each other', src: 'photos/photo-10.jpg', date: '1 Feb 2025', caption: 'Still making you laugh.' },
-    { src: 'photos/clip-1.mp4', date: '5 May 2025', caption: 'Somewhere new together.' },
+    { src: 'photos/clip-1.mp4', date: '5 May 2025', caption: 'Dancing in the living room.' },
     { media: ['photos/photo-12.jpg', { src: 'photos/photo-11.jpg', caption: 'a picture can have its own line' }], date: 'Aug 2025', caption: 'Exactly where I want to be.' },
     { src: 'photos/photo-15.jpg', date: '1 Jan 2026', caption: 'Two years, and counting.' },
   ],

@@ -1,14 +1,14 @@
-The sample photos and videos in this folder are from one shoot by RDNE Stock project
-on Pexels (https://www.pexels.com/@rdne/), used under the Pexels licence
+The sample photos and videos in this folder are from one shoot by Gustavo Fring
+on Pexels (https://www.pexels.com/@gustavo-fring/), used under the Pexels licence
 (https://www.pexels.com/license/). They are only here to show how the page looks:
 replace them with your own pictures.
 
 Photos: pexels.com/photo/<number>
-  intro 5530669 · photo-01 5530672 · photo-02 5530671 · photo-03 5530667 · photo-04 5530670
-  photo-05 5530684 · photo-06 5530697 · photo-07 5530680 · photo-08 5530683 · photo-09 5530699
-  photo-10 5530713 · photo-11 5530714 · photo-12 5530716 · photo-13 5530719 · photo-14 5530720
-  photo-15 5530721 · photo-16 5530724 · valentine-1 5530725 · valentine-2 5530727
-  valentine-3 5530728 · valentine-4 5530730 · portrait 5530674
+  intro 6496073 · photo-01 6496065 · photo-02 6496061 · photo-03 6496050 · photo-04 6496053
+  photo-05 6496057 · photo-06 6496058 · photo-07 6496066 · photo-08 6496068 · photo-09 6496076
+  photo-10 6496082 · photo-11 6496084 · photo-12 6496093 · photo-13 6496097 · photo-14 6496104
+  photo-15 6496096 · photo-16 6496106 · valentine-1 6496070 · valentine-2 6496072
+  valentine-3 6496074 · valentine-4 6496079 · portrait 6496049
 
 Videos: pexels.com/video/<number>
-  clip-1 5530808 · clip-2 5530852 · clip-3 5530894 · clip-4 5530912
+  clip-1 6496254 · clip-2 6496259 · clip-3 6496262 · clip-4 6496264
