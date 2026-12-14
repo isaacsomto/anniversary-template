@@ -465,9 +465,28 @@
   .cover-face.front { background: radial-gradient(ellipse at 40% 30%, #5a2a62, #2f1035 75%); display: grid; place-items: center; border-radius: 0 6px 6px 0; }
   .cover-face.front::before { content: ''; position: absolute; inset: 0; background-image: var(--noise); opacity: .3; mix-blend-mode: overlay; border-radius: inherit; }
   .cover-face.front::after { content: ''; position: absolute; inset: 5%; border: 1.5px solid rgba(225,190,110,.75); outline: 1px solid rgba(225,190,110,.45); outline-offset: 6px; }
-  .plate { display: flex; flex-direction: column; align-items: center; gap: 10px; color: #e7c97c; }
-  .plate .script { font-size: clamp(46px, 5vw, 76px); }
+  .plate { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 8px; color: #e7c97c; }
+  .plate .script { font-size: clamp(46px, 5vw, 76px); line-height: 1.1; padding: 0 .1em; }
   .plate .caps { font-size: 12px; color: #d9bd78; }
+  /* gold foil lettering */
+  .plate .script, .plate .caps { background: linear-gradient(100deg, #b8913f 0%, #f7e7b4 30%, #c9a24e 55%, #f3dc9a 80%, #a8822f 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .tooled { position: absolute; pointer-events: none; }
+  .tooled svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .tooled.corner { width: 15%; aspect-ratio: 1; }
+  .tooled.corner.tl { left: 7.5%; top: 6.5%; }
+  .tooled.corner.tr { right: 7.5%; top: 6.5%; transform: scaleX(-1); }
+  .tooled.corner.bl { left: 7.5%; bottom: 6.5%; transform: scaleY(-1); }
+  .tooled.corner.br { right: 7.5%; bottom: 6.5%; transform: scale(-1); }
+  .tooled.cart { left: 50%; top: 50%; width: 80%; aspect-ratio: 200 / 148; translate: -50% -50%; }
+  .plate .tooled { position: relative; }
+  .tooled.sprig { width: clamp(70px, 9vw, 110px); aspect-ratio: 120 / 34; }
+  .tooled.heart { width: 26px; aspect-ratio: 1; margin-top: 4px; }
+  /* a satin ribbon marker hanging out under the cover */
+  .ribbon { position: absolute; right: 24%; top: 100%; width: 4.5%; height: 9%; background: linear-gradient(90deg, #7a2442, #b4506f 45%, #8a2c4c); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%); pointer-events: none; }
+  /* the hinge: raised bands near the spine, lit from the left */
+  .spine-bands { position: absolute; left: 0; top: 0; bottom: 0; width: 6%; border-radius: 0; pointer-events: none;
+    background: linear-gradient(90deg, rgba(0,0,0,.35), rgba(255,255,255,.07) 45%, rgba(0,0,0,.25) 70%, transparent),
+      repeating-linear-gradient(180deg, transparent 0 18%, rgba(225,190,110,.5) 18% 18.4%, transparent 18.4% 19.6%, rgba(225,190,110,.5) 19.6% 20%); }
   .cover-face.inside::after { content: ''; position: absolute; left: 2%; right: 0; bottom: -10px; height: 10px; background: repeating-linear-gradient(180deg, #e7dcc7 0 2px, #c9b99d 2px 3px); }
   .cover-face.inside { transform: rotateY(180deg); transform-style: flat; display: grid; place-items: center; background: linear-gradient(270deg, #d9ccb4 0%, #efe4d1 6%, #f3eadb 100%); }
   .oval { position: relative; z-index: 1; transform: translateZ(1px); width: 60%; aspect-ratio: 3 / 4; border-radius: 50%; padding: 5.5%;
@@ -747,6 +766,6 @@
     </defs>
   </svg>
   <main id="story"></main>
-  <script type="module" src="story.js?v=8"></script>
+  <script type="module" src="story.js?v=9"></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-import { STORY } from './content.js?v=8';
+import { STORY } from './content.js?v=9';
 
 const main = document.getElementById('story');
 document.title = STORY.title;
@@ -1300,6 +1300,40 @@ cover.setAttribute('aria-label', 'Open the letter');
 const front = el('div', 'cover-face front');
 const plate = el('div', 'plate');
 plate.append(el('span', 'script', 'For you'), el('span', 'caps', STORY.title));
+// tooled gold on plum leather: a fleuron in each corner, a cartouche round the title,
+// a rose sprig above it and a small heart below, raised bands down the spine
+{
+  const tool = (html, cls, vb = '0 0 60 60') => { const d = el('div', cls); d.innerHTML = `<svg viewBox="${vb}">${html}</svg>`; return d; };
+  const G = 'url(#goldB)';
+  const defs = `<defs><linearGradient id="goldB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9c7a34"/><stop offset=".35" stop-color="#f3dc9a"/><stop offset=".6" stop-color="#b8913f"/><stop offset=".85" stop-color="#f7e7b4"/><stop offset="1" stop-color="#9c7a34"/></linearGradient></defs>`;
+  const fleuron = `<g fill="none" stroke="${G}" stroke-width="1.3" stroke-linecap="round">
+    <path d="M4 4 C 18 6 26 14 28 28 M4 4 C 6 18 14 26 28 28"/>
+    <path d="M28 28 C 30 20 36 16 42 18 C 47 20 46 27 41 27 C 37 27 37 22 40 22"/>
+    <path d="M28 28 C 20 30 16 36 18 42 C 20 47 27 46 27 41 C 27 37 22 37 22 40"/>
+    <path d="M12 4 C 22 4 30 8 34 14 M4 12 C 4 22 8 30 14 34"/></g>
+    <path d="M28 24 L 32 28 L 28 32 L 24 28 Z" fill="${G}"/><circle cx="4" cy="4" r="2" fill="${G}"/>`;
+  const corners = ['tl', 'tr', 'bl', 'br'].map((k) => tool(defs + fleuron, `tooled corner ${k}`));
+  const cart = tool(defs + `<g fill="none" stroke="${G}">
+      <ellipse cx="100" cy="70" rx="92" ry="62" stroke-width="1.6" fill="rgba(255,235,250,.05)"/>
+      <ellipse cx="100" cy="70" rx="80" ry="51" stroke-width="1.1" stroke-dasharray="0 3.4" stroke-linecap="round"/>
+      <ellipse cx="100" cy="70" rx="85" ry="55.5" stroke-width=".7"/>
+      <path d="M100 2 C 94 -6 84 -4 86 4 M100 2 C 106 -6 116 -4 114 4" stroke-width="1.2" stroke-linecap="round"/>
+    </g>
+    <g fill="${G}"><circle cx="8" cy="70" r="2.4"/><circle cx="192" cy="70" r="2.4"/></g>`, 'tooled cart', '0 -8 200 148');
+  // a sprig: two leaves and a rosebud on a curved stem, above the cartouche
+  const sprig = tool(defs + `<g fill="none" stroke="${G}" stroke-width="1.2" stroke-linecap="round">
+      <path d="M10 30 C 30 26 50 26 60 18 C 70 26 90 26 110 30"/>
+      <path d="M34 27 C 30 18 38 14 42 22 Z M86 27 C 90 18 82 14 78 22 Z"/></g>
+    <path d="M60 4 C 52 8 52 16 60 19 C 68 16 68 8 60 4 Z" fill="${G}"/>
+    <path d="M60 8 C 57 11 57 14 60 16" fill="none" stroke="#3a1440" stroke-width=".8"/>`, 'tooled sprig', '0 0 120 34');
+  const heart = tool(defs + `<path d="M15 26 C 4 18 2 11 6 7 C 10 3 14 5 15 9 C 16 5 20 3 24 7 C 28 11 26 18 15 26 Z" fill="none" stroke="${G}" stroke-width="1.4"/>
+    <path d="M2 15 H 9 M21 15 H 28" stroke="${G}" stroke-width="1" stroke-linecap="round"/>`, 'tooled heart', '0 0 30 30');
+  const spine = el('i', 'spine-bands');
+  front.prepend(spine, ...corners, cart);
+  front.append(el('i', 'ribbon'));
+  plate.prepend(sprig);
+  plate.append(heart);
+}
 front.append(plate);
 const inside = el('div', 'cover-face inside page');
 const oval = el('div', 'oval');
