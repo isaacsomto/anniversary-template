@@ -1,4 +1,4 @@
-import { STORY } from './content.js?v=1';
+import { STORY } from './content.js?v=2';
 
 const main = document.getElementById('story');
 document.title = STORY.title;
@@ -1321,7 +1321,45 @@ const openBook = () => {
   setTimeout(writeLetter, innerWidth <= 600 ? 400 : 1700);
 };
 cover.onclick = () => (book.classList.contains('open') ? book.classList.remove('open') : openBook());
-new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { setTimeout(openBook, 500); o.disconnect(); } }, { threshold: 0.55 }).observe(book);
+new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { holdBook(); setTimeout(openBook, 500); o.disconnect(); } }, { threshold: 0.55 }).observe(book);
+// When the book first comes into view it settles in the middle of the screen and holds:
+// the first scroll after that is ignored, so she sees the pen start writing. The next
+// scroll carries on as normal. Only once.
+function holdBook() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const b = book.getBoundingClientRect();
+  scrollTo({ top: scrollY + b.top + b.height / 2 - innerHeight / 2, behavior: 'smooth' });
+  // 'settle' swallows the scroll she was already making (and its glide), 'wait' swallows
+  // her next one, then everything is let go
+  let phase = 'settle', moved = false;
+  const release = () => {
+    phase = 'done';
+    removeEventListener('wheel', onWheel); removeEventListener('touchmove', onMove);
+    removeEventListener('touchstart', onStart); removeEventListener('touchend', onEnd); removeEventListener('keydown', onKey);
+  };
+  // a wheel or trackpad scroll is over once it has been still for a moment
+  const gestureOver = () => { if (phase === 'settle') phase = 'wait'; else if (phase === 'used') release(); };
+  let quiet = setTimeout(gestureOver, 300);
+  const onWheel = (e) => {
+    e.preventDefault();
+    if (phase === 'wait') phase = 'used';
+    clearTimeout(quiet); quiet = setTimeout(gestureOver, 300);
+  };
+  const onStart = () => { moved = false; if (phase === 'wait') phase = 'used'; };
+  const onMove = (e) => { moved = true; if (e.cancelable) e.preventDefault(); };
+  // a tap (on the book, say) isn't a scroll, so it doesn't use up the hold
+  const onEnd = () => { if (phase === 'settle') phase = 'wait'; else if (phase === 'used') moved ? release() : (phase = 'wait'); };
+  const onKey = (e) => {
+    if (!['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', ' ', 'End', 'Home'].includes(e.key)) return;
+    if (phase === 'used') { release(); return; }
+    e.preventDefault(); phase = 'used';
+  };
+  addEventListener('wheel', onWheel, { passive: false });
+  addEventListener('touchstart', onStart, { passive: true });
+  addEventListener('touchmove', onMove, { passive: false });
+  addEventListener('touchend', onEnd, { passive: true });
+  addEventListener('keydown', onKey);
+}
 letter.append(book, keepBox,
   hang('rose-violet', { right: '5vw', width: '27vw', '--r0': '-4deg', '--r1': '2deg' }, 'calc(27vw * 1.56 - 26vh - 40px)'),
   flower('rose-crimson', { left: '-5vw', bottom: '-8vh', width: 'clamp(200px, 24vw, 400px)', '--r0': '4deg', '--r1': '8deg', '--sw': '9s' }),
