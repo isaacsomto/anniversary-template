@@ -44,7 +44,7 @@ export const STORY = {
   slideshow: {
     speed: 0.35,
     photos: [
-      'photos/small/photo-13.jpg', 'photos/small/photo-14.jpg', 'photos/small/photo-15.jpg', 'photos/small/photo-16.jpg',
+      'photos/small/photo-13.jpg', 'photos/small/photo-14.jpg', 'photos/small/photo-16.jpg', 'photos/small/photo-11.jpg',
       'photos/small/photo-01.jpg', 'photos/small/photo-05.jpg',
     ],
   },
@@ -67,19 +67,19 @@ export const STORY = {
 
   // In date order. Write your own caption for each one.
   moments: [
-    { chapter: 'The first year', chapterNote: 'where it all started', rows: [2, 3, 1, 2], src: 'photos/photo-01.jpg', date: '1 Jan 2024', caption: 'The day we met.' },
-    { src: 'photos/photo-02.jpg', date: '14 Jan 2024', caption: 'Our first proper date.' },
-    { src: 'photos/photo-03.jpg', date: '2 Feb 2024', caption: 'A small moment I keep going back to.' },
-    { src: 'photos/photo-04.jpg', date: '20 Feb 2024', caption: 'You laughed so hard here.' },
+    { chapter: 'The first year', chapterNote: 'where it all started', rows: [2, 3, 1, 2], src: 'photos/photo-01.jpg', date: '1 Jan 2024', caption: 'Our first walk together.' },
+    { src: 'photos/photo-02.jpg', date: '14 Jan 2024', caption: 'Our first proper date. You brought the books.' },
+    { src: 'photos/clip-2.mp4', date: '2 Feb 2024', caption: 'A video loops quietly in its frame. Tap it for sound.' },
+    { src: 'photos/photo-04.jpg', date: '20 Feb 2024', caption: 'You, lost in a good book.' },
     { src: 'photos/photo-05.jpg', date: '3 Mar 2024', caption: 'My favourite person.' },
     { src: 'photos/photo-06.jpg', date: '1 Apr 2024', caption: 'The day it became official.' },
-    { media: ['photos/photo-07.jpg', 'photos/photo-08.jpg'], date: 'Jun 2024', caption: 'A frame can hold a few photos in turn.' },
+    { media: ['photos/photo-07.jpg', 'photos/photo-08.jpg', 'photos/photo-03.jpg'], date: 'Jun 2024', caption: 'A frame can hold a few photos in turn.' },
     { src: 'photos/photo-09.jpg', date: '30 Dec 2024', caption: 'The end of our first year.' },
 
-    { chapter: 'The second year', chapterNote: 'still choosing each other', src: 'photos/photo-10.jpg', date: '1 Feb 2025', caption: 'Another year, another favourite.' },
-    { src: 'photos/photo-11.jpg', date: '5 May 2025', caption: 'Somewhere new together.' },
-    { media: ['photos/photo-12.jpg', { src: 'photos/photo-13.jpg', caption: 'a picture can have its own line' }], date: 'Aug 2025', caption: 'Exactly where I want to be.' },
-    { src: 'photos/photo-14.jpg', date: '1 Jan 2026', caption: 'Two years, and counting.' },
+    { chapter: 'The second year', chapterNote: 'still choosing each other', src: 'photos/photo-10.jpg', date: '1 Feb 2025', caption: 'Still making you laugh.' },
+    { src: 'photos/clip-1.mp4', date: '5 May 2025', caption: 'Somewhere new together.' },
+    { media: ['photos/photo-12.jpg', { src: 'photos/photo-11.jpg', caption: 'a picture can have its own line' }], date: 'Aug 2025', caption: 'Exactly where I want to be.' },
+    { src: 'photos/photo-15.jpg', date: '1 Jan 2026', caption: 'Two years, and counting.' },
   ],
 
   // Questions to answer in their own words, shown after the first chapter.
@@ -115,8 +115,8 @@ export const STORY = {
     title: 'Valentine’s',
     note: 'two of them, so far',
     days: [
-      { date: '14 Feb 2024', media: ['photos/valentine-1.jpg', 'photos/valentine-2.jpg'], caption: 'Our first Valentine’s together.', hold: 2200 },
-      { date: '14 Feb 2025', media: ['photos/valentine-3.jpg', 'photos/valentine-4.jpg'], caption: 'And just like that, our second.', hold: 2200 },
+      { date: '14 Feb 2024', media: ['photos/valentine-1.jpg', 'photos/clip-3.mp4', 'photos/valentine-2.jpg'], caption: 'Our first Valentine’s together.', hold: 2200 },
+      { date: '14 Feb 2025', media: ['photos/valentine-3.jpg', 'photos/clip-4.mp4', 'photos/valentine-4.jpg'], caption: 'And just like that, our second.', hold: 2200 },
     ],
   },
 

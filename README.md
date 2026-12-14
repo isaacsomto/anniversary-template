@@ -12,12 +12,17 @@ drop in your photos and put it online for free.
 
 Made by Isaac Somto.
 
+**See the demo:** https://isaacsomto.github.io/anniversary-template/
+
+To make your own, click **Use this template** at the top of this page (or download
+the folder), then follow the steps below.
+
 ## What's in the folder
 
 | Path | What it is |
 | --- | --- |
 | `content.js` | Every word on the page, and which photo goes where. This is the file you edit. |
-| `photos/` | Your photos and videos. The ones here now are stand-ins to replace. |
+| `photos/` | Your photos and videos. The couple here now is sample footage to replace (credits in `photos/CREDITS.txt`). |
 | `photos/sm/` | A lighter copy of every photo (see below). |
 | `photos/small/` | Small copies for the fast slideshow in the first frame. |
 | `music/` | Your song. Empty until you add one. |
@@ -132,8 +137,8 @@ second visit. Anyone with the link can still open it, so only send it to them.
 
 ## When you change something
 
-At the bottom of `index.html` the page loads `story.js?v=3`, and the first
-line of `story.js` loads `content.js?v=3`. After a change, raise both numbers
+At the bottom of `index.html` the page loads `story.js?v=4`, and the first
+line of `story.js` loads `content.js?v=4`. After a change, raise both numbers
 by one so phones and iPads fetch the new files together instead of mixing an
 old page with a new one.
 
@@ -147,7 +152,9 @@ old page with a new one.
 
 ## Credits and licence
 
-The code is MIT licensed (see `LICENSE`). The artwork in `art/` keeps its own
+The code is MIT licensed (see `LICENSE`). The sample photos and videos are by
+RDNE Stock project on Pexels, under the Pexels licence; they're only there to
+show the page, so swap them for your own. The artwork in `art/` keeps its own
 terms: the flowers and paintings are public domain from Wikimedia Commons, and
 the gold frame is a photograph by Sailko under CC BY 3.0, which asks that you
 keep the credit. Full list in `art/CREDITS.txt`.
