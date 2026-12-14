@@ -1,4 +1,4 @@
-import { STORY } from './content.js?v=5';
+import { STORY } from './content.js?v=6';
 
 const main = document.getElementById('story');
 document.title = STORY.title;

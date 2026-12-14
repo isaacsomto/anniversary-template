@@ -25,7 +25,7 @@ the folder), then follow the steps below.
 | `photos/` | Your photos and videos. The couple here now is sample footage to replace (credits in `photos/CREDITS.txt`). |
 | `photos/sm/` | A lighter copy of every photo (see below). |
 | `photos/small/` | Small copies for the fast slideshow in the first frame. |
-| `music/` | Your song. Empty until you add one. |
+| `music/` | The song. A sample one is there now (credit in `music/CREDITS.txt`). |
 | `art/` | The flowers, paintings and gold frame. Credits in `art/CREDITS.txt`. |
 | `index.html`, `story.js` | The page itself. You don't need to touch these. |
 
@@ -91,7 +91,8 @@ ending in `.poster.jpg` in `photos/sm/`, so `photos/beach.mp4` needs
 
 ### The song
 
-Put an `.mp3` in `music/` and list it in `songs`:
+The template plays a sample song, Slow Jam by Kevin MacLeod. To use your own,
+put an `.mp3` in `music/`, list it in `songs` and delete `music/slow-jam.mp3`:
 
 ```js
 songs: [
@@ -137,8 +138,8 @@ second visit. Anyone with the link can still open it, so only send it to them.
 
 ## When you change something
 
-At the bottom of `index.html` the page loads `story.js?v=5`, and the first
-line of `story.js` loads `content.js?v=5`. After a change, raise both numbers
+At the bottom of `index.html` the page loads `story.js?v=6`, and the first
+line of `story.js` loads `content.js?v=6`. After a change, raise both numbers
 by one so phones and iPads fetch the new files together instead of mixing an
 old page with a new one.
 
@@ -154,7 +155,9 @@ old page with a new one.
 
 The code is MIT licensed (see `LICENSE`). The sample photos and videos are by
 Gustavo Fring on Pexels, under the Pexels licence; they're only there to
-show the page, so swap them for your own. The artwork in `art/` keeps its own
+show the page, so swap them for your own. The sample song, Slow Jam by Kevin
+MacLeod (incompetech.com), is CC BY 4.0: keep its credit if you keep the song.
+The artwork in `art/` keeps its own
 terms: the flowers and paintings are public domain from Wikimedia Commons, and
 the gold frame is a photograph by Sailko under CC BY 3.0, which asks that you
 keep the credit. Full list in `art/CREDITS.txt`.

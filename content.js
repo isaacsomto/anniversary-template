@@ -60,7 +60,7 @@ export const STORY = {
   // `small` sits under it. Add, remove or reword as many as you like.
   intro: [
     { big: 'Hi my love,', small: 'happy anniversary.' },
-    // once you've added a song, you could add: { big: 'Turn your sound up.', small: 'There is a song waiting.' },
+    { big: 'Turn your sound up.', small: 'There is a song waiting.' },
     { big: 'Take your time with it.', small: 'Tap when you are ready.' },
   ],
   forWhom: 'For you',
@@ -105,9 +105,11 @@ export const STORY = {
     web3formsKey: '',
   },
 
-  // Add your own song here, for example:
-  // { src: 'music/our-song.mp3', title: 'Our Song', artist: 'Someone', start: 0 },
-  songs: [],
+  // The sample song is Slow Jam by Kevin MacLeod (credit in music/CREDITS.txt).
+  // Swap in your own song: put the file in music/ and change the line below.
+  songs: [
+    { src: 'music/slow-jam.mp3', title: 'Slow Jam', artist: 'Kevin MacLeod', start: 0 },
+  ],
 
   // Two Valentine's days, side by side. Each frame plays its photos and
   // videos in turn. The big year behind each frame comes from the date.
