@@ -1,4 +1,4 @@
-import { STORY } from './content.js?v=7';
+import { STORY } from './content.js?v=8';
 
 const main = document.getElementById('story');
 document.title = STORY.title;
@@ -1427,7 +1427,10 @@ function envelopeArt() {
       <path d="M 15 5 L ${EW / 2} ${TIP - 15} L ${EW - 15} 5" fill="none" stroke="rgba(255,255,255,.7)" stroke-width=".5" vector-effect="non-scaling-stroke"/>
       <path d="M 15.4 5.4 L ${EW / 2} ${TIP - 14.4} L ${EW - 15.4} 5.4" fill="none" stroke="rgba(130,100,70,.2)" stroke-width=".5" vector-effect="non-scaling-stroke"/>
     </svg>`, 'flap-out'),
-    svgEl(`<svg ${v}><defs>${HEARTS.replace('id="hearts"', 'id="hearts2"')}</defs><path d="${FLAP}" fill="#5a2862"/><path d="${FLAP}" fill="url(#hearts2)"/></svg>`, 'flap-in'));
+    // the flap's underside, seen once it opens: the same cream paper and lace edge, a shade deeper
+    svgEl(`<svg ${v}><path d="${FLAP}" fill="#e3d7c1"/>
+      <path d="${FLAP}" fill="none" stroke="rgba(120,90,60,.3)" stroke-width=".9" vector-effect="non-scaling-stroke"/>
+      <g fill="rgba(120,90,60,.28)">${eyelets(EW, 0, EW / 2, TIP, 13, 3.2)}${eyelets(EW / 2, TIP, 0, 0, 13, 3.2)}</g></svg>`, 'flap-in'));
   return { back, pocket, flap };
 }
 // a heart of pressed wax: an uneven spill of wax with a heart pressed into it
