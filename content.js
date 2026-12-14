@@ -35,7 +35,7 @@ export const STORY = {
   title: 'Two years',
   // the names at the top of the page, in the menu
   names: 'Alex ❤️ Sam',
-  dates: 'Jan 1, 2024 – Jan 2026',
+  dates: 'Jan 1, 2024 – Jan 1, 2026',
   opening: 'A beautiful',
 
   // The first frame flicks through these, fast. Smaller copies load quicker,
